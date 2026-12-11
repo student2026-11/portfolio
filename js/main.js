@@ -154,6 +154,7 @@ fields.forEach((field) => {
 
 // ========== 7. GitHub API 연동 ==========
 const GITHUB_USERNAME = 'student2026-11';
+const EXCLUDED_REPOS = ['cody1102']; // 카드에서 뺄 저장소 이름
 const projectsList = document.querySelector('#projects-list');
 
 // 상태: 화면에 무엇을 보여 줄지 결정하는 데이터
@@ -233,7 +234,9 @@ const loadRepos = async () => {
       throw new Error(`요청 실패: ${response.status}`);
     }
 
-    state.repos = await response.json();
+    const allRepos = await response.json();
+    state.repos = allRepos.filter((repo) => !EXCLUDED_REPOS.includes(repo.name));
+    
     state.status = 'success';
   } catch (error) {
     console.error(error);
