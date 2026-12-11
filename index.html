@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내 포트폴리오</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header class="header">
+  <a href="#hero" class="logo">MyPortfolio</a>
+
+  <nav class="nav">
+    <ul class="nav-menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <button id="theme-toggle" class="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+  <button id="hamburger" class="hamburger" aria-label="메뉴 열기">☰</button>
+</header>
+
+<main>
+  <section id="hero" class="hero">
+    <h1>안녕하세요!</h1>
+    <p>저는 박소희입니다. 웹 개발을 배우고 있어요.</p>
+    <a href="#projects" class="btn">프로젝트 보기</a>
+    <a href="#contact" class="btn">연락하기</a>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <img src="images/profile.jpg" alt="박소희의 프로필 사진">
+    <p>여기에 자기소개를 적습니다.</p>
+  </section>
+
+  <section id="skills" class="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+    </ul>
+  </section>
+
+  <section id="projects" class="projects">
+    <h2>Projects</h2>
+    <div id="projects-list" class="projects-list">
+      <!-- GitHub 저장소 카드는 JavaScript가 여기에 넣어 줄 거예요 -->
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <form id="contact-form" novalidate>
+      <div class="form-group">
+        <label for="name">이름</label>
+        <input type="text" id="name" name="name">
+        <p class="error-message" id="name-error"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="email">이메일</label>
+        <input type="email" id="email" name="email">
+        <p class="error-message" id="email-error"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="message">메시지</label>
+        <textarea id="message" name="message" rows="5"></textarea>
+        <p class="error-message" id="message-error"></p>
+      </div>
+
+      <button type="submit" class="btn">보내기</button>
+      <p id="form-success" class="form-success"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>&copy; 2026 [이름]</p>
+  <a href="https://github.com/student2026-11" target="_blank" rel="noopener">GitHub</a>
+  <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+</footer>
+
+<button id="scroll-top" class="scroll-top" aria-label="맨 위로 이동">↑</button>  
+</body>
+</html>
