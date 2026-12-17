@@ -73,6 +73,7 @@ section은 주제별 구역(About, Skills), article은 독립된 한 덩어리(�
 
 <!-- 시맨틱 태그 -->
 <header> ... </header>
+
 ```
 
 - `header` + `nav`: 로고, 메뉴, 다크 모드 버튼 (페이지 맨 위)
