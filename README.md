@@ -39,11 +39,13 @@ GitHub API로 내 저장소 목록을 불러와 Projects 섹션에 카드로 보
 ## 스크린샷
 
 ### 데스크톱
-![데스크톱 화면]![alt text](image/image-2.png)
+![데스크톱 화면](image/image-2.png)
 ### 모바일
-![모바일 화면]![alt text](image/image-3.png)
+![모바일 화면](image/image-3.png)
 ### 다크 모드
-![다크 모드 화면]![alt text](image/image-4.png)
+![다크 모드 화면](image/image-4.png)
+
+
 ## 폴더 구조
 
 ```
@@ -65,11 +67,13 @@ portfolio/
 구조는 **"페이지에서 역할이 다른 덩어리"**를 기준으로 나눴습니다.
 section은 주제별 구역(About, Skills), article은 독립된 한 덩어리(카드 하나)입니다.
 
+```html
 <!-- div만 사용 -->
 <div class="top"> ... </div>
 
 <!-- 시맨틱 태그 -->
 <header> ... </header>
+```
 
 - `header` + `nav`: 로고, 메뉴, 다크 모드 버튼 (페이지 맨 위)
 - `main` 안의 `section` 5개: Hero, About, Skills, Projects, Contact (주제별 구역)
@@ -83,8 +87,6 @@ section은 주제별 구역(About, Skills), article은 독립된 한 덩어리(�
 - **Flexbox**는 **한 줄 방향(가로 또는 세로)**으로 나열할 때 씁니다. 아이템의 크기와 내용에 따라 공간이 정해집니다.
 - **Grid**는 **행과 열 2차원**으로 배치할 때 씁니다. 칸(트랙)을 먼저 정하고 그 안에 아이템을 넣습니다.
 
-이 프로젝트에서의 선택은 다음과 같습니다.
-
 - 네비게이션 → **Flexbox**: 로고는 왼쪽, 메뉴와 버튼은 오른쪽으로 한 줄에 나열
 - 프로젝트 카드 → **Grid**: `repeat(auto-fit, minmax(260px, 1fr))`로 화면 너비에 따라 한 줄에 들어가는 카드 수가 자동으로 바뀜
 Flexbox: 한 방향(가로 또는 세로)으로 나열할 때 사용하고 내용의 크기에 따라 공간이 정해집니다.
@@ -93,13 +95,15 @@ Grid: 행과 열의 2차원 칸을 먼저 만들고 그 안에 넣을 때 사용
 
 미션에서의 선택 이유
 
-css
+
+```css
 .header { display: flex; align-items: center; }   /* 한 줄: 로고, 버튼 나열 */
 
 .projects-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
+```
 
 헤더는 한 줄에 요소를 나열하는 거라서 Flexbox를, 카드는 화면 너비에 따라 열 수가 자동으로 바뀌는 격자라서 Grid를 썼습니다。 auto-fit과 minmax는 "카드 최소 260px, 남는 공간은 똑같이 나눠라"라는 뜻입니다。
 
