@@ -39,11 +39,11 @@ GitHub API로 내 저장소 목록을 불러와 Projects 섹션에 카드로 보
 ## 스크린샷
 
 ### 데스크톱
-![데스크톱 화면]![alt text](image-2.png)
+![데스크톱 화면]![alt text](image/image-2.png)
 ### 모바일
-![모바일 화면]![alt text](image-3.png)
+![모바일 화면]![alt text](image/image-3.png)
 ### 다크 모드
-![다크 모드 화면]![alt text](image-4.png)
+![다크 모드 화면]![alt text](image/image-4.png)
 ## 폴더 구조
 
 ```
@@ -203,10 +203,10 @@ const loadRepos = async () => {
 - 최신 Chrome 브라우저 기준으로 동작을 확인했습니다.
 
 포트톨리오 페이지; DOM 트리
-![alt text](image.png)
+![alt text](image/image.png)
 
 DOM 트리 위에서 JavaScript 작동 흐름
-![alt text](image-1.png)
+![alt text](image/image-1.png)
 
 
 
