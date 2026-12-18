@@ -214,10 +214,10 @@ const loadRepos = async () => {
 
 
 포트톨리오 페이지; DOM 트리
-![alt text](image/image.png)
+![포트폴리오 페이지 DOM 트리](image/image.png)
 
 DOM 트리 위에서 JavaScript 작동 흐름
-![alt text](image/image-1.png)
+![DOM 트리 위에서 JavaScript 작동 흐름](image/image-1.png)
 
 
 
