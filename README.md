@@ -234,7 +234,7 @@ const loadRepos = async () => {
 - 최신 Chrome 브라우저 기준으로 동작을 확인했습니다.
 
 
-포트톨리오 페이지; DOM 트리
+포트폴리오 페이지; DOM 트리
 ![포트폴리오 페이지 DOM 트리](image/image.png)
 
 DOM 트리 위에서 JavaScript 작동 흐름
