@@ -200,13 +200,6 @@ scrollTopBtn.addEventListener('click', () => {
 });
 ```
 
-`filter`에 넘기는 함수처럼 한 줄로 끝나면 `{}`와 `return`도 생략할 수 있습니다.
-
-```js
-state.repos = allRepos.filter((repo) => !EXCLUDED_REPOS.includes(repo.name));
-```
-
-
 - **`map`**: 배열의 각 항목을 다른 모양으로 바꿔 새 배열을 만듭니다. GitHub 저장소 데이터를 HTML 카드 문자열로 바꾸는 데 사용했습니다.
   ```js
   projectsList.innerHTML = repos.map(createCard).join('');
