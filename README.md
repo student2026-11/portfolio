@@ -139,11 +139,54 @@ addEventListener('click', 함수)는 "이 요소가 클릭되면 이 함수를 �
 
 ### 4. 화살표 함수, 구조분해 할당, `map`/`filter`를 왜, 어떻게 썼나
 
-- **화살표 함수** `() => {}`: 이벤트 핸들러처럼 짧은 함수를 간결하게 쓰기 위해 사용했습니다.
-- **구조분해 할당**: 객체에서 필요한 값만 꺼내 변수로 만듭니다. 반복해서 `repo.`를 쓰지 않아도 됩니다.
-  ```js
+* 구조분해 할당: 객체에서 필요한 값만 꺼내 변수로 만듭니다. 값을 쓸 때마다 `repo.`를 붙이지 않아도 됩니다.
+
+사용하지 않았다면: `repo.`를 계속 반복해야 합니다.
+
+```js
+const createCard = (repo) => {
+  return `
+    <article class="card">
+      <h3>${escapeHtml(repo.name)}</h3>
+      <p>${escapeHtml(repo.description ?? '설명이 없습니다.')}</p>
+      <p class="card-meta">
+        <span>${escapeHtml(repo.language ?? '언어 정보 없음')}</span>
+        <span>⭐ ${repo.stargazers_count}</span>
+      </p>
+      <a href="${repo.html_url}" target="_blank" rel="noopener">GitHub에서 보기</a>
+    </article>
+  `;
+};
+```
+
+실제 코드: 필요한 값을 한 번만 꺼내고 이름으로 바로 씁니다.
+
+```js
+const createCard = (repo) => {
   const { name, description, stargazers_count, language, html_url } = repo;
-  ```
+
+  return `
+    <article class="card">
+      <h3>${escapeHtml(name)}</h3>
+      <p>${escapeHtml(description ?? '설명이 없습니다.')}</p>
+      <p class="card-meta">
+        <span>${escapeHtml(language ?? '언어 정보 없음')}</span>
+        <span>⭐ ${stargazers_count}</span>
+      </p>
+      <a href="${html_url}" target="_blank" rel="noopener">GitHub에서 보기</a>
+    </article>
+  `;
+};
+```
+
+`repo`는 `repos.map(createCard)`가 실행될 때 배열에서 하나씩 전달되는 저장소 객체입니다.
+
+- **화살표 함수** `() => {}`: 이벤트 핸들러처럼 짧은 함수를 간결하게 쓰기 위해 사용했습니다.
+//- **구조분해 할당**: 객체에서 필요한 값만 꺼내 변수로 만듭니다. 반복해서 `repo.`를 쓰지 않아도 됩니다.
+//  ```js
+//  const { name, description, stargazers_count, language, html_url } = repo;
+//  ```
+
 - **`map`**: 배열의 각 항목을 다른 모양으로 바꿔 새 배열을 만듭니다. GitHub 저장소 데이터를 HTML 카드 문자열로 바꾸는 데 사용했습니다.
   ```js
   projectsList.innerHTML = repos.map(createCard).join('');
