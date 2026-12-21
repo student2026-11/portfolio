@@ -181,7 +181,31 @@ const createCard = (repo) => {
 
 `repo`는 `repos.map(createCard)`가 실행될 때 배열에서 하나씩 전달되는 저장소 객체입니다.
 
-- **화살표 함수** `() => {}`: 이벤트 핸들러처럼 짧은 함수를 간결하게 쓰기 위해 사용했습니다.
+
+- **화살표 함수**`() => {}`: 이벤트 핸들러처럼 짧은 함수를 간결하게 쓰기 위해 사용했습니다.
+
+사용하지 않았다면: `function` 키워드를 써야 합니다.
+
+```js
+scrollTopBtn.addEventListener('click', function () {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+```
+
+실제 코드: `function` 대신 `=>`로 짧게 씁니다.
+
+```js
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+```
+
+`filter`에 넘기는 함수처럼 한 줄로 끝나면 `{}`와 `return`도 생략할 수 있습니다.
+
+```js
+state.repos = allRepos.filter((repo) => !EXCLUDED_REPOS.includes(repo.name));
+```
+
 
 - **`map`**: 배열의 각 항목을 다른 모양으로 바꿔 새 배열을 만듭니다. GitHub 저장소 데이터를 HTML 카드 문자열로 바꾸는 데 사용했습니다.
   ```js
