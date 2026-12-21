@@ -191,7 +191,30 @@ const createCard = (repo) => {
   ```js
   state.repos = allRepos.filter((repo) => !EXCLUDED_REPOS.includes(repo.name));
   ```
-- **템플릿 리터럴**: 백틱 안에서 `${}`로 값을 끼워 넣어 HTML을 동적으로 만들었습니다.
+
+- **템플릿 리터럴**: 백틱 안에서 `${}`로 값을 끼워 넣어 HTML을 동적으로 만들었습니다. 저장소마다 이름과 별 개수가 다르게 들어간 카드가 만들어집니다.
+
+```js
+// createCard 함수의 일부
+`
+  <h3>${escapeHtml(name)}</h3>
+  <span>⭐ ${stargazers_count}</span>
+`
+```
+
+예를 들어 `name`이 `my-project`, `stargazers_count`가 `3`이면 다음 HTML이 됩니다.
+
+```html
+<h3>my-project</h3>
+<span>⭐ 3</span>
+```
+
+HTML뿐 아니라 API 주소를 만들 때도 사용했습니다.
+
+```js
+const url = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=30`;
+```
+  
 
 ### 5. `fetch`와 `async/await`, 로딩/성공/실패 상태를 UI로 표현한 방법
 
