@@ -323,13 +323,30 @@ CSS는 실행되는 코드가 아니라 스타일 규칙이다.
 
 ### JavaScript
 JS는 V8 같은 JS 엔진이 실행하며, DOM은 JS가 조작하는 대상이다.
+이 프로젝트의 햄버거 메뉴가 그 예이다.
 
 ```js
-const btn = document.querySelector("button"); // DOM에서 요소를 찾고
-btn.textContent = "클릭됨";                    // 그 객체를 수정
+const hamburger = document.querySelector('#hamburger');
+const navMenu = document.querySelector('.nav-menu');
+
+hamburger.addEventListener('click', () => {
+  navMenu.classList.toggle('active');
+});
 ```
 
-DOM이 바뀌면 브라우저가 화면을 다시 그린다. 원본 HTML 파일은 바뀌지 않는다.
+```css
+/* 모바일 기준, 관련 속성만 표시 */
+.nav-menu { display: none; }
+.nav-menu.active { display: flex; }
+```
+
+1. 버튼을 누르면 JS가 DOM의 `.nav-menu` 요소에 `active` 클래스를 붙인다.
+2. 브라우저가 이 요소에 맞는 CSS 규칙을 다시 계산해 `.nav-menu.active`를 적용한다.
+3. `display`가 `none`에서 `flex`로 바뀌어 메뉴가 화면에 나타난다.
+4. 다시 누르면 클래스가 제거되어 메뉴가 사라진다.
+
+JS는 클래스만 바꾸고, 모양은 CSS가 담당한다. 원본 HTML 파일은 바뀌지 않는다.
+
 
 ### 전체 흐름
 
