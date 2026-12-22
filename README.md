@@ -39,13 +39,13 @@ GitHub API로 저장소 목록을 불러와 프로젝트 섹션에 카드 형태
 ## 스크린샷
 
 ### 데스크탑
-![데스크톱 화면](image/image-2.png)
+![데스크톱 화면](images/image-2.png)
 
 ### 모바일
-![모바일 화면](image/image-3.png)
+![모바일 화면](images/image-3.png)
 
 ### 다크 모드
-![다크 모드 화면](image/image-4.png)
+![다크 모드 화면](images/image-4.png)
 
 
 ## 폴더 구조
@@ -57,7 +57,7 @@ portfolio/
 │   └── styles.css   스타일
 ├── js/
 │   └── app.js     동작(JavaScript)
-├── image/          이미지 파일
+├── images/          이미지 파일
 └── README.md
 ```
 
@@ -273,7 +273,7 @@ const loadRepos = async () => {
 `await` 없이 `fetch`만 실행하면 응답 대신 Promise가 돌아옵니다.
 `await`을 붙이면 응답이 올 때까지 기다린 뒤 결과를 받습니다.
 `await`으로 응답을 받아 `res.ok`를 확인하고, `data`에서 `map`과 `filter`로 필요한 값만 꺼냈습니다.
-![콘솔에서 GitHub API를 시험한 화면](image/console-test.png)
+![콘솔에서 GitHub API를 시험한 화면](images/console-test.png)
 
 
 | 코드 | 결과 | 의미 |
@@ -412,10 +412,10 @@ JS → JS 엔진이 실행 → DOM/CSSOM 수정 → 필요한 부분을 다시 �
 ```
 
 포트폴리오 페이지; DOM 트리
-![포트폴리오 페이지 DOM 트리](image/image.png)
+![포트폴리오 페이지 DOM 트리](images/image.png)
 
 DOM 트리 위에서 JavaScript 작동 흐름
-![DOM 트리 위에서 JavaScript 작동 흐름](image/image-1.png)
+![DOM 트리 위에서 JavaScript 작동 흐름](images/image-1.png)
 
 
 

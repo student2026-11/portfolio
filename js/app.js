@@ -51,6 +51,7 @@ const root = document.documentElement; // <html> 요소
 
 // 테마를 화면에 적용하는 함수
 const applyTheme = (theme) => {
+  root.setAttribute('data-theme', theme);
   root.classList.toggle('dark', theme === 'dark');
   themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
 };
