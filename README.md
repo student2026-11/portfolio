@@ -279,6 +279,8 @@ const loadRepos = async () => {
 | `fetch(url)` | `Promise {<pending>}` | 아직 응답이 오지 않음 |
 | `await fetch(url)` 후 `res.ok` | `true` | 응답을 기다려서 받음, 성공 |
 | `await res.json()` 후 `data` | 저장소 5개 배열 | 응답 상자를 열어 데이터로 변환 |
+| `data.map(...)` | 이름 5개 배열 | 저장소에서 이름만 꺼냄 |
+| `data.filter(...).map(...)` | 이름 4개 배열 | `cody1102`를 제외하고 이름만 꺼냄 |
 
 
 ### 6. 이벤트 → 상태 변경 → DOM 업데이트의 연결
