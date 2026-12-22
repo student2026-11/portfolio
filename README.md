@@ -254,8 +254,8 @@ const loadRepos = async () => {
 ```
 
 - `fetch`는 404, 403 같은 응답을 에러로 보지 않으므로 `response.ok`를 직접 확인해 `throw`로 `catch`에 보냈습니다. (GitHub 레이트 리밋 403도 에러 화면으로 표시됩니다.)
-- * `state.status`의 값(`loading`, `success`, `error`)에 따라 `render()`가 로딩 화면, 프로젝트 카드 목록, 에러 화면 중 알맞은 것을 보여 줍니다.
-- 상태에 따라 `render()`가 다른 화면을 그립니다.
+- `state.status`의 값(`loading`, `success`, `error`)에 따라 `render()`가 로딩 화면, 프로젝트 카드 목록, 에러 화면 중 알맞은 것을 보여 줍니다.
+
 
 | 상태 | 화면 |
 |---|---|
