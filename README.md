@@ -268,9 +268,10 @@ const loadRepos = async () => {
 
 #### 콘솔에서 직접 실험한 결과
 
+
 `await` 없이 `fetch`만 실행하면 응답 대신 Promise가 돌아옵니다.
 `await`을 붙이면 응답이 올 때까지 기다린 뒤 결과를 받습니다.
-`await`으로 응답을 받고 `res.ok`, `data`를 확인했습니다.
+`await`으로 응답을 받아 `res.ok`를 확인하고, `data`에서 `map`과 `filter`로 필요한 값만 꺼냈습니다.
 ![콘솔에서 GitHub API를 시험한 화면](image/console-test.png)
 
 
