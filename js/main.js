@@ -173,12 +173,13 @@ const escapeHtml = (text) => {
 
 // 저장소 하나 → 카드 HTML 문자열
 const createCard = (repo) => {
-  const { name, description, stargazers_count, language, html_url } = repo;
+  const { name, description, stargazers_count, language, html_url, topics = [] } = repo;
 
   return `
     <article class="card">
       <h3>${escapeHtml(name)}</h3>
       <p>${escapeHtml(description ?? '설명이 없습니다.')}</p>
+      <p>${topics.map((topic) => `#${escapeHtml(topic)}`).join(' ')}</p>
       <p class="card-meta">
         <span>${escapeHtml(language ?? '언어 정보 없음')}</span>
         <span>⭐ ${stargazers_count}</span>
