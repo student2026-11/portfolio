@@ -294,7 +294,7 @@ const loadRepos = async () => {
 
 | 기능 | 이벤트 | 상태 변경 | DOM 업데이트 |
 |---|---|---|---|
-| 다크 모드 | 토글 버튼 `click` |`<html>`의 `dark` 클래스 토글, `localStorage`에 저장 | CSS 변수가 바뀌어 전체 색상 변경 |
+| 다크 모드 | 토글 버튼 `click` | `<html>`의 `data-theme` 속성과 `dark` 클래스 변경, `localStorage`에 저장 | CSS 변수가 바뀌어 전체 색상 변경 |
 | GitHub 연동 | 페이지 로드 / 다시 시도 `click` | `state.status`가 loading → success/error | `render()`가 상태에 맞는 화면 출력 |
 | 폼 검증 | `submit`, `input` | 각 칸의 유효성 결과 | 에러 문구 표시/숨김, 빨간 테두리 |
 | 햄버거 메뉴 | 버튼 `click` | `active` 클래스 토글 | 메뉴 보이기/숨기기 |
