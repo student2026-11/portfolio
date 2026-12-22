@@ -54,9 +54,9 @@ GitHub API로 저장소 목록을 불러와 프로젝트 섹션에 카드 형태
 portfolio/
 ├── index.html      메인 페이지
 ├── css/
-│   └── style.css   스타일
+│   └── styles.css   스타일
 ├── js/
-│   └── main.js     동작(JavaScript)
+│   └── app.js     동작(JavaScript)
 ├── image/          이미지 파일
 └── README.md
 ```
@@ -163,12 +163,13 @@ const createCard = (repo) => {
 
 ```js
 const createCard = (repo) => {
-  const { name, description, stargazers_count, language, html_url } = repo;
+  const { name, description, stargazers_count, language, html_url, topics = [] } = repo;
 
   return `
     <article class="card">
       <h3>${escapeHtml(name)}</h3>
       <p>${escapeHtml(description ?? '설명이 없습니다.')}</p>
+      <p>${topics.map((topic) => `#${escapeHtml(topic)}`).join(' ')}</p>
       <p class="card-meta">
         <span>${escapeHtml(language ?? '언어 정보 없음')}</span>
         <span>⭐ ${stargazers_count}</span>
@@ -293,18 +294,70 @@ const loadRepos = async () => {
 
 | 기능 | 이벤트 | 상태 변경 | DOM 업데이트 |
 |---|---|---|---|
-| 다크 모드 | 토글 버튼 `click` | `data-theme`이 light ↔ dark, `localStorage`에 저장 | CSS 변수가 바뀌어 전체 색상 변경 |
+| 다크 모드 | 토글 버튼 `click` |`<html>`의 `dark` 클래스 토글, `localStorage`에 저장 | CSS 변수가 바뀌어 전체 색상 변경 |
 | GitHub 연동 | 페이지 로드 / 다시 시도 `click` | `state.status`가 loading → success/error | `render()`가 상태에 맞는 화면 출력 |
 | 폼 검증 | `submit`, `input` | 각 칸의 유효성 결과 | 에러 문구 표시/숨김, 빨간 테두리 |
 | 햄버거 메뉴 | 버튼 `click` | `active` 클래스 토글 | 메뉴 보이기/숨기기 |
 
 화면을 바꾸는 코드를 한 곳(`render`, `applyTheme`, `showError`)에 모아 두면, 이벤트가 달라도 같은 함수를 다시 쓸 수 있어 코드가 단순해집니다.
 
+### 7. `onclick` 대신 `addEventListener`를 선택한 이유
+
+- **역할 분리**: HTML은 구조, JS는 동작만 담당해 관리하기 쉽습니다.
+- **여러 핸들러 등록**: `onclick`은 나중에 넣은 함수가 앞의 함수를 덮어쓰지만, `addEventListener`는 한 요소에 여러 함수를 등록할 수 있습니다.
+- **중복 등록 제어**: 같은 함수를 같은 조건으로 다시 등록하면 한 번만 등록되고, `removeEventListener`로 해제할 수 있습니다. 단, 화살표 함수를 그 자리에서 새로 만들면 매번 다른 함수로 취급됩니다. 그래서 이 프로젝트는 이벤트 등록을 `render()` 밖에 두어 페이지가 열릴 때 한 번만 실행되게 했습니다.
+- **이벤트 위임**: "다시 시도" 버튼은 `render()`가 나중에 만드는 요소입니다. 항상 있는 부모 `projectsList`에 이벤트를 한 번만 등록해, 버튼이 새로 만들어져도 다시 등록할 필요가 없습니다.
+
+```js
+projectsList.addEventListener('click', (event) => {
+  if (event.target.id === 'retry-btn') {
+    loadRepos();
+  }
+});
+```
+
+### 8. `state` 객체를 따로 둔 이유
+
+```js
+const state = {
+  status: 'loading', // 'loading' | 'success' | 'error'
+  repos: [],
+};
+```
+
+- **중앙 관리**: 프로젝트 섹션에 필요한 데이터를 한 곳에 모아, 현재 상태를 `state`만 보고 알 수 있습니다.
+- **일관성**: `render()`는 항상 `state`만 보고 화면을 그립니다. `status`는 한 번에 한 값만 가지므로 로딩과 에러 화면이 동시에 나타나지 않습니다.
+- **리렌더 제어**: 값을 바꿀 때마다 화면이 바뀌지 않고 `render()`를 호출할 때만 갱신됩니다. `repos`와 `status`를 모두 바꾼 뒤 한 번만 그립니다.
+
+흐름: `loadRepos()` → `state` 변경 → `render()` → 화면 갱신
+
+### 9. 모바일 퍼스트로 작성한 이유
+
+기본 CSS를 모바일 기준으로 쓰고, `min-width` 미디어 쿼리로 넓은 화면의 스타일을 추가했습니다.
+
+```css
+.nav-menu { display: none; }        /* 기본: 모바일 */
+
+@media (min-width: 768px) {
+  .nav-menu { display: flex; }      /* 태블릿 이상 */
+}
+```
+
+- **적응 우선**: 가장 좁은 화면에서 먼저 잘 보이게 만든 뒤, 화면이 넓어지면 배치를 확장합니다.
+- **성능**: 모바일에서는 기본 스타일만 적용되어, 데스크톱용 스타일을 적용했다가 다시 덮어쓰는 규칙이 줄어듭니다.
+- **진입점 단순화**: 시작점이 모바일 하나라서 768px, 1024px에서 달라지는 부분만 추가하면 됩니다.
+
+`index.html`의 viewport 설정(`width=device-width`)이 있어야 휴대폰의 실제 너비를 기준으로 미디어 쿼리가 동작합니다.
+
+
+
+
+
 ## 실행 방법
 
 1. 저장소를 내려받거나 클론합니다.
 2. VS Code에서 폴더를 열고 **Live Server**로 `index.html`을 실행합니다.
-3. `js/main.js`의 `GITHUB_USERNAME`을  GitHub 아이디로 바꾸면  저장소 목록이 표시됩니다.
+3. `js/app.js`의 `GITHUB_USERNAME`을  GitHub 아이디로 바꾸면  저장소 목록이 표시됩니다.
 
 ## 참고 사항
 
