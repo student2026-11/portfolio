@@ -270,14 +270,8 @@ const loadRepos = async () => {
 
 `await` 없이 `fetch`만 실행하면 응답 대신 Promise가 돌아옵니다.
 `await`을 붙이면 응답이 올 때까지 기다린 뒤 결과를 받습니다.
-
-
-![콘솔 실험](image/console1.png)
-
 `await`으로 응답을 받고 `res.ok`, `data`를 확인했습니다.
-
-
-![await으로 응답 받기, res.ok와 data 확인](image/console2.png)
+![콘솔에서 GitHub API를 시험한 화면](image/console-test.png)
 
 
 | 코드 | 결과 | 의미 |
